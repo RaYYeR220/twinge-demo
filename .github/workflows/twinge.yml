@@ -1,0 +1,18 @@
+name: Twinge
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  twinge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: RaYYeR220/twinge@main
+        with:
+          mode: remote
+          server: https://23.251.137.141.sslip.io
