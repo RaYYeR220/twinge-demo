@@ -1,6 +1,8 @@
 name: Twinge
 
-on: pull_request
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
@@ -10,4 +12,7 @@ jobs:
   twinge:
     runs-on: ubuntu-latest
     steps:
-      - run: echo twinge alive
+      - uses: RaYYeR220/twinge@6698bd1bb348b3523c769c00c99baa2c7ecd88a1
+        with:
+          mode: remote
+          server: https://23.251.137.141.sslip.io
